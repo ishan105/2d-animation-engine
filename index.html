@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2D Animation Engine Package — By Ishan (@dharmaverse.astra)</title>
+<style>
+  :root {
+    --bg: #0b0907;
+    --card: #16120e;
+    --gold: #ffd452;
+    --gold2: #ff9f2e;
+    --text: #fff7e8;
+    --muted: #b8aa96;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at top, #23180c 0%, var(--bg) 55%);
+    color: var(--text);
+    line-height: 1.55;
+    padding: 24px 16px 64px;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  .pill {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,212,82,0.5);
+    background: rgba(255,212,82,0.12);
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+  }
+  header { text-align: center; margin-bottom: 32px; }
+  h1 {
+    font-size: clamp(28px, 5vw, 44px);
+    margin: 14px 0 10px;
+    line-height: 1.18;
+  }
+  h1 span { color: var(--gold); }
+  .sub { color: var(--muted); max-width: 620px; margin: 0 auto; font-size: 16px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+    margin: 28px 0 36px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid rgba(255,212,82,0.22);
+    border-radius: 20px;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .card.popular {
+    border: 2px solid var(--gold);
+    box-shadow: 0 0 36px rgba(255, 200, 60, 0.16);
+    transform: translateY(-4px);
+  }
+  .badge {
+    position: absolute;
+    top: -12px;
+    right: 18px;
+    background: linear-gradient(90deg, var(--gold2), var(--gold));
+    color: #160e05;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 4px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.5px;
+  }
+  .tier-name { font-size: 18px; font-weight: 800; color: var(--gold); }
+  .price { font-size: 40px; font-weight: 900; margin: 8px 0 4px; }
+  .price small { font-size: 14px; font-weight: 500; color: var(--muted); }
+  .desc { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+  ul { list-style: none; margin-bottom: 22px; flex: 1; }
+  li { font-size: 14px; margin: 9px 0; padding-left: 22px; position: relative; }
+  li::before { content: "✓"; color: var(--gold); font-weight: 900; position: absolute; left: 0; }
+  .btn {
+    display: block;
+    text-align: center;
+    padding: 13px 16px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 15px;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    background: rgba(255,212,82,0.16);
+    color: var(--gold);
+    border: 1px solid rgba(255,212,82,0.5);
+    transition: transform 0.15s ease;
+  }
+  .card.popular .btn {
+    background: linear-gradient(90deg, var(--gold2), var(--gold));
+    color: #160e05;
+    border: none;
+  }
+  .btn:hover { transform: scale(1.02); }
+
+  .checkout {
+    background: #14100c;
+    border: 1px solid rgba(255,212,82,0.38);
+    border-radius: 22px;
+    padding: 28px 22px;
+    text-align: center;
+  }
+  .checkout h2 { font-size: 24px; margin-bottom: 8px; color: var(--gold); }
+  .selected-box {
+    display: inline-block;
+    margin: 10px 0 18px;
+    padding: 8px 18px;
+    border-radius: 12px;
+    background: rgba(255,212,82,0.14);
+    border: 1px solid rgba(255,212,82,0.45);
+    font-weight: 700;
+  }
+  .qr {
+    width: 240px;
+    max-width: 80%;
+    border-radius: 16px;
+    border: 3px solid var(--gold);
+    margin: 10px auto 16px;
+    display: block;
+  }
+  .steps {
+    max-width: 540px;
+    margin: 12px auto 0;
+    text-align: left;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .steps p { margin: 8px 0; }
+  .steps strong { color: var(--text); }
+  footer { text-align: center; margin-top: 32px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="pill">NO AFTER EFFECTS • PURE CODE 2D STUDIO</span>
+    <h1>Apne Laptop Par <span>2D Animation</span> Banao</h1>
+    <p class="sub">
+      The exact 2D Puppet Engine, Emotional Hindi Voice Sync &amp; 1-Click 24fps Renderer behind my
+      <strong>Ashwatthama, Nachiketa, Mahadev &amp; Bhasmasur</strong> Reels — lifetime access, zero monthly fees.
+    </p>
+  </header>
+
+  <section class="grid">
+    <div class="card">
+      <div class="tier-name">Starter Kit</div>
+      <div class="price">₹199 <small>one-time</small></div>
+      <div class="desc">Perfect if you want to render your very first 2D puppet Reel today.</div>
+      <ul>
+        <li>Working 1080×1920 2D Puppet HTML5 Canvas template</li>
+        <li>1-Click 24fps MP4 Renderer (Zero paid software)</li>
+        <li>Bold Devanagari Hindi Caption Template</li>
+        <li>Step-by-Step Quick Start Guide</li>
+      </ul>
+      <button class="btn" onclick="selectTier('Starter Kit', 199)">Select ₹199 Pack</button>
+    </div>
+
+    <div class="card popular">
+      <span class="badge">MOST POPULAR</span>
+      <div class="tier-name">Creator Pro Bundle</div>
+      <div class="price">₹499 <small>one-time</small></div>
+      <div class="desc">Everything you need to produce full viral mythology &amp; explainer Reels.</div>
+      <ul>
+        <li>Everything in Starter Kit (₹199)</li>
+        <li>4 Modular Character Rigs (Warrior, Sage, Deity, Asura)</li>
+        <li>Emotional Hindi VO + Sidechain Music Mixer Script</li>
+        <li>ChatGPT &amp; Claude AI Script + Puppet Prompt Playbook</li>
+        <li>Sacred Mandala, Glow Aura &amp; Camera FX Helpers</li>
+      </ul>
+      <button class="btn" onclick="selectTier('Creator Pro Bundle', 499)">Get ₹499 Pro Bundle</button>
+    </div>
+
+    <div class="card">
+      <div class="tier-name">Studio Master + Support</div>
+      <div class="price">₹999 <small>one-time</small></div>
+      <div class="desc">Full creator system + 1-on-1 setup help so you never get stuck.</div>
+      <ul>
+        <li>Everything in Creator Pro Bundle (₹499)</li>
+        <li>Viral Reels Growth &amp; 2-Account Monetization Playbook</li>
+        <li>15-Min Direct DM / WhatsApp Setup Support Voucher</li>
+        <li>Priority access to future character rig updates</li>
+      </ul>
+      <button class="btn" onclick="selectTier('Studio Master + Support', 999)">Get ₹999 Studio Pack</button>
+    </div>
+  </section>
+
+  <section class="checkout" id="pay">
+    <h2>Instant UPI Checkout (PhonePe / GPay / Paytm)</h2>
+    <div class="selected-box" id="selectedLabel">Selected: Creator Pro Bundle — ₹499</div>
+    <img class="qr" src="phonepe_qr.jpg" alt="Scan & Pay via UPI (Ishan)" />
+    <div style="margin: 14px 0 18px;">
+      <a class="btn" style="display:inline-block; max-width:340px; width:100%; background:linear-gradient(90deg,#ff9f2e,#ffd452); color:#160e05; border:none;" href="https://ig.me/m/dharmaverse.astra" target="_blank" rel="noopener">
+        📩 Send Payment Screenshot in DM
+      </a>
+    </div>
+    <div class="steps">
+      <p><strong>Step 1:</strong> Scan the UPI QR above with PhonePe, GPay, or Paytm and pay <strong>₹199 / ₹499 / ₹999</strong>.</p>
+      <p><strong>Step 2:</strong> DM your payment screenshot to <strong>@dharmaverse.astra</strong> on Instagram with your chosen pack name.</p>
+      <p><strong>Step 3:</strong> Receive your instant Google Drive / direct ZIP download link right in your DM!</p>
+    </div>
+  </section>
+
+  <footer>
+    Built by Ishan (@dharmaverse.astra) • 100% Beginner-Friendly • Lifetime Access
+  </footer>
+</div>
+<script>
+  function selectTier(name, price) {
+    document.getElementById('selectedLabel').textContent = `Selected: ${name} — ₹${price}`;
+    document.getElementById('pay').scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
